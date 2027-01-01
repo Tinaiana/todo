@@ -73,4 +73,5 @@ PASS Empty collections are empty
 PASS Real repository stores only hash
 PASS Storage failure differs from missing login
 PASS Missing mutation raises data access failure
-TOTAL: 7 passed
+PASS Edit overdue task while keeping original deadline
+TOTAL: 8 passed

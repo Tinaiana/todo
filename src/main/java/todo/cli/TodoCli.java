@@ -31,7 +31,7 @@ public class TodoCli {
                     case "4" -> out.println("Created list ID: "+service.createList(read("List name")));
                     case "5" -> { var ls=service.viewLists(); if(ls.isEmpty())out.println("No lists."); for(var l:ls)out.println(l.id()+" | "+l.name()+" | Remaining: "+l.remaining()); }
                     case "6" -> { service.deleteList(id("List ID")); out.println("List deleted."); }
-                    case "7" -> { long list=id("List ID"); out.println("Created task ID: "+service.addTask(list,read("Title"),priority(),date(read("Deadline YYYY-MM-DD (blank = none)")))); }
+                    case "7" -> { long list=id("List ID"); service.viewTasks(list); out.println("Created task ID: "+service.addTask(list,read("Title"),priority(),date(read("Deadline YYYY-MM-DD (blank = none)")))); }
                     case "8" -> { var ts=service.viewTasks(id("List ID")); if(ts.isEmpty())out.println("No tasks."); for(var t:ts)show(t); }
                     case "9" -> { long id=id("Task ID"); Task t=service.taskDetails(id); if(t.status()==Status.DONE)throw new RuleViolation("Completed tasks cannot be edited.");
                         String title=read("Title (blank = keep)"); String p=read("Priority LOW/MEDIUM/HIGH (blank = keep)"); String d=read("Deadline YYYY-MM-DD (blank = keep, '-' = remove)");

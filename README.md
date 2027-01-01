@@ -36,5 +36,5 @@ Menu: 1 register, 2 login, 3 logout, 4 create list, 5 lists, 6 delete empty list
 - `docs/report.pdf` — Persian report.
 
 ## History
-Branches: main, develop, stage-1-domain, stage-2-initial, stage-3-layered, stage-4-uml, stage-5-delivery. Tag `initial-v1` preserves baseline.
-The local Git history uses non-fast-forward merges. The GitHub publishing guide explains how to open genuine remote PRs if an empty personal repository is available. No GitHub PR is claimed until it has actually been created online.
+Branches: main, develop, stage-1-domain, stage-2-initial, stage-3-layered, stage-4-uml, stage-5-delivery. The baseline is preserved on `stage-2-initial` (and in the local archive tag `initial-v1`).
+Published in the private personal repository [Tinaiana/todo](https://github.com/Tinaiana/todo). Each stage has a real Pull Request into develop; the release integrates develop into main. See [GitHub PR evidence](docs/evidence/github-prs.md).

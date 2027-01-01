@@ -2,9 +2,10 @@
 # Run ONLY for a newly created empty private repository. Requires gh auth.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-repo="${1:-Tinaiana/todo-40213420}"
+repo="${1:-Tinaiana/todo}"
 gh auth status
 gh repo view "$repo" --json nameWithOwner,visibility
+[[ "$(gh repo view "$repo" --json visibility --jq .visibility)" == "PRIVATE" ]] || { echo "Expected a private repository." >&2; exit 1; }
 remote="https://github.com/$repo.git"
 if [[ -n "$(git ls-remote "$remote")" ]]; then
   echo "Remote must be empty. Stopping without changing its refs." >&2; exit 1

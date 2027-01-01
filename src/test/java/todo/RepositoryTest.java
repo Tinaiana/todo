@@ -29,6 +29,12 @@ public class RepositoryTest {
         catch(DataAccessException ex){check("Storage failure differs from missing login",!broken.loggedIn());}
         try{tasks.delete(1);throw new AssertionError("expected access failure");}
         catch(DataAccessException ex){check("Missing mutation raises data access failure",true);}
+        BehaviorTest.MutableClock clock=new BehaviorTest.MutableClock();
+        var dated=AppFactory.inMemory(clock);
+        dated.register("owner","password1");dated.login("owner","password1");
+        long list=dated.createList("Study");var due=clock.today;long task=dated.addTask(list,"Original",Priority.LOW,due);
+        clock.today=due.plusDays(1);dated.editTask(task,"Revised",Priority.HIGH,due);
+        check("Edit overdue task while keeping original deadline",dated.taskDetails(task).title().equals("Revised")&&dated.taskDetails(task).due().equals(due));
         System.out.println("TOTAL: "+count+" passed");
     }
 }

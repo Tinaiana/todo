@@ -1,0 +1,8 @@
+digraph G { graph [bgcolor="white",pad=.18,nodesep=.28,ranksep=.38,fontname="DejaVu Sans",fontcolor="#18344b"]; node [shape=box,style="rounded,filled",fillcolor="#eef5fa",color="#597589",fontname="DejaVu Sans",fontsize=10]; edge [color="#537489",fontname="DejaVu Sans",fontsize=9];graph [rankdir=TB]; node [shape=record,style=filled]; 
+a [label="{«interface» AccountRepository|+ findByUsername(String): Optional\<Account\>\l+ insert(String,String): Account\l}"];
+l [label="{«interface» ListRepository|+ findById(long): Optional\<TaskList\>\l+ findByOwner(long): List\<TaskList\>\l+ insert(long,String): TaskList\l+ delete(long): void\l}"];
+t [label="{«interface» TaskRepository|+ findById(long): Optional\<Task\>\l+ findByList(long): List\<Task\>\l+ insert(long,String,Priority,LocalDate): Task\l+ update(Task): void\l+ delete(long): void\l}"];
+am [label="{InMemoryAccountRepository|- data: Map\l- next: long\l}"]; lm [label="{InMemoryListRepository|- data: Map\l- next: long\l}"]; tm [label="{InMemoryTaskRepository|- data: Map\l- next: long\l}"];
+am->a [style=dashed,arrowhead=empty];lm->l [style=dashed,arrowhead=empty];tm->t [style=dashed,arrowhead=empty];
+e [label="{DataAccessException|+ DataAccessException(String,Throwable)}"];f [label="{ApplicationFailure|+ ApplicationFailure(String,Throwable)}"];e->f [arrowhead=empty];
+a->e [style=dotted,label="throws"];l->e [style=dotted];t->e [style=dotted];}

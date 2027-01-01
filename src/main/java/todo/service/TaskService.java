@@ -21,7 +21,9 @@ public class TaskService {
     public void editTask(long id,String title,Priority priority,LocalDate due){
         Task t=ownership.task(id);
         if(t.status()==Status.DONE)throw new RuleViolation("Completed tasks cannot be edited.");
-        String n=Validation.checked(title,80,"Title");Validation.details(priority,due,LocalDate.now(clock));
+        String n=Validation.checked(title,80,"Title");
+        // An unchanged overdue deadline is not a new deadline.
+        Validation.details(priority,Objects.equals(due,t.due())?null:due,LocalDate.now(clock));
         tasks.update(t.withDetails(n,priority,due));
     }
     public void changeStatus(long id,Status status){

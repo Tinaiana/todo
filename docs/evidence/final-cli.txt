@@ -1,0 +1,22 @@
+To Do List | Tina Shakerian
+1 Register | 2 Login | 0 Exit
+Username: Password: Registered.
+1 Register | 2 Login | 0 Exit
+Username: Password: Logged in.
+3 Logout | 4 Create list | 5 Lists | 6 Delete list | 7 Add task | 8 Tasks | 9 Edit | 10 Status | 11 Delete task | 12 Overdue | 0 Exit
+List name: Created list ID: 1
+3 Logout | 4 Create list | 5 Lists | 6 Delete list | 7 Add task | 8 Tasks | 9 Edit | 10 Status | 11 Delete task | 12 Overdue | 0 Exit
+1 | Study | Remaining: 0
+3 Logout | 4 Create list | 5 Lists | 6 Delete list | 7 Add task | 8 Tasks | 9 Edit | 10 Status | 11 Delete task | 12 Overdue | 0 Exit
+List ID: Title: Priority LOW/MEDIUM/HIGH: Deadline YYYY-MM-DD (blank = none): Created task ID: 1
+3 Logout | 4 Create list | 5 Lists | 6 Delete list | 7 Add task | 8 Tasks | 9 Edit | 10 Status | 11 Delete task | 12 Overdue | 0 Exit
+List ID: 1 | Exam | HIGH | No deadline | PENDING
+3 Logout | 4 Create list | 5 Lists | 6 Delete list | 7 Add task | 8 Tasks | 9 Edit | 10 Status | 11 Delete task | 12 Overdue | 0 Exit
+Task ID: Status PENDING/DONE: Status changed.
+3 Logout | 4 Create list | 5 Lists | 6 Delete list | 7 Add task | 8 Tasks | 9 Edit | 10 Status | 11 Delete task | 12 Overdue | 0 Exit
+1 | Study | Remaining: 0
+3 Logout | 4 Create list | 5 Lists | 6 Delete list | 7 Add task | 8 Tasks | 9 Edit | 10 Status | 11 Delete task | 12 Overdue | 0 Exit
+List ID: Error: List is not empty.
+3 Logout | 4 Create list | 5 Lists | 6 Delete list | 7 Add task | 8 Tasks | 9 Edit | 10 Status | 11 Delete task | 12 Overdue | 0 Exit
+Logged out.
+1 Register | 2 Login | 0 Exit

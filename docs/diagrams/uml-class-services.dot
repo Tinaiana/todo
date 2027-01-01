@@ -1,0 +1,12 @@
+digraph G { graph [bgcolor="white",pad=.18,nodesep=.28,ranksep=.38,fontname="DejaVu Sans",fontcolor="#18344b"]; node [shape=box,style="rounded,filled",fillcolor="#eef5fa",color="#597589",fontname="DejaVu Sans",fontsize=10]; edge [color="#537489",fontname="DejaVu Sans",fontsize=9];graph [rankdir=TB]; node [shape=record,style=filled,fontsize=9];
+main [label="{Main|+ main(String[]): void}"]; factory [label="{AppFactory|+ inMemory(Clock): TodoService\l+ create(AccountRepository,ListRepository,TaskRepository,Clock): TodoService\l}"];
+cli [label="{TodoCli|- service: TodoService\l- in: Scanner\l- out: PrintStream\l|+ run(): void\l}"];
+facade [label="{TodoService|- auth: AuthService\l- lists: ListService\l- tasks: TaskService\l|+ register / login / logout\l+ createList / viewLists / deleteList\l+ addTask / viewTasks / taskDetails\l+ editTask / changeStatus / deleteTask / overdue\l}"];
+auth [label="{AuthService|- accounts: AccountRepository\l- hasher: PasswordHasher\l- current: Long [0..1]\l|+ register(String,String): void\l+ login(String,String): void\l+ logout(): void\l+ loggedIn(): boolean\l+ requireUser(): long\l}"];
+ls [label="{ListService|- auth: AuthService\l- ownership: Ownership\l- lists: ListRepository\l- tasks: TaskRepository\l|+ createList(String): long\l+ viewLists(): List\<ListView\>\l+ deleteList(long): void\l}"];
+ts [label="{TaskService|- auth: AuthService\l- ownership: Ownership\l- lists: ListRepository\l- tasks: TaskRepository\l- clock: Clock\l|+ addTask(long,String,Priority,LocalDate): long\l+ viewTasks(long): List\l+ taskDetails(long): Task\l+ editTask(long,String,Priority,LocalDate): void\l+ changeStatus(long,Status): void\l+ deleteTask(long,boolean): boolean\l+ overdue(): List\l}"];
+owner [label="{Ownership|- auth: AuthService\l- lists: ListRepository\l- tasks: TaskRepository\l|+ list(long): TaskList\l+ task(long): Task\l}"];
+hash [label="{PasswordHasher|+ hash(String): String\l+ matches(String,String): boolean\l}"];
+valid [label="{Validation|+ checked(String,int,String): String\l+ details(Priority,LocalDate,LocalDate): void\l}"];
+ar [label="«interface»\nAccountRepository"];lr [label="«interface»\nListRepository"];tr [label="«interface»\nTaskRepository"];
+main->factory [style=dashed];main->cli [style=dashed];factory->facade [style=dashed,label="creates"];cli->facade;facade->auth;facade->ls;facade->ts;ls->auth;ts->auth;ls->owner;ts->owner;owner->auth;auth->hash;auth->ar;ls->lr;ls->tr;ts->lr;ts->tr;owner->lr;owner->tr;ls->valid [style=dashed];ts->valid [style=dashed];}

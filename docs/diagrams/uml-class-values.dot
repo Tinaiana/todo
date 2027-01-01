@@ -1,0 +1,9 @@
+digraph G {
+graph [rankdir=TB,bgcolor=white,pad=.2];node [shape=record,style=filled,fillcolor="#eef5fa",color="#597589",fontname="DejaVu Sans"];edge [fontname="DejaVu Sans",color="#597589"];
+t [label="{Task|id: long\llistId: long\ltitle: String\lpriority: Priority\ldue: LocalDate\lstatus: Status\l|+ withDetails(String,Priority,LocalDate): Task\l+ withStatus(Status): Task\l}"];
+v [label="{ListView|id: long\lname: String\lremaining: long\l}"];
+o [label="{OverdueView|task: Task\llistName: String\l}"];
+r [label="{RuleViolation|+ RuleViolation(String)}"];
+ex [label="RuntimeException"];
+o->t [label="1"];r->ex [arrowhead=empty];
+}

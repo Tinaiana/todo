@@ -1,0 +1,7 @@
+digraph G { graph [bgcolor="white",pad=.18,nodesep=.28,ranksep=.38,fontname="DejaVu Sans",fontcolor="#18344b"]; node [shape=box,style="rounded,filled",fillcolor="#eef5fa",color="#597589",fontname="DejaVu Sans",fontsize=10]; edge [color="#537489",fontname="DejaVu Sans",fontsize=9];graph [rankdir=TB]; node [shape=record,style=filled];
+account [label="{«entity» Account|id: long\lusername: String\lpasswordHash: String\l|id(): long\lusername(): String\lpasswordHash(): String\l}"];
+list [label="{«entity» TaskList|id: long\lownerId: long\lname: String\l|id(): long\lownerId(): long\lname(): String\l}"];
+task [label="{«entity» Task|id: long\llistId: long\ltitle: String\lpriority: Priority\ldue: LocalDate [0..1]\lstatus: Status\l|withDetails(String, Priority, LocalDate): Task\lwithStatus(Status): Task\l}"];
+priority [label="{«value» Priority|LOW | MEDIUM | HIGH}"]; status [label="{«value» Status|PENDING | DONE}"]; date [label="{«value» LocalDate|immutable ISO date}"];
+account->list [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..*",label="owns"]; list->task [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..*",label="contains"];
+task->priority [label="1"];task->status [label="1"];task->date [label="0..1"];}

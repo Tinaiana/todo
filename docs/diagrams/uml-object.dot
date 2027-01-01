@@ -1,0 +1,7 @@
+digraph G { graph [bgcolor="white",pad=.18,nodesep=.28,ranksep=.38,fontname="DejaVu Sans",fontcolor="#18344b"]; node [shape=box,style="rounded,filled",fillcolor="#eef5fa",color="#597589",fontname="DejaVu Sans",fontsize=10]; edge [color="#537489",fontname="DejaVu Sans",fontsize=9];graph [rankdir=LR]; node [shape=record,style=filled];
+a [label="{tina: Account|id = 1\lusername = tina\lpasswordHash = (salt:hash)\l}"];
+l [label="{study: TaskList|id = 1\lownerId = 1\lname = Study\l}"];
+t1 [label="{exam: Task|id = 1\llistId = 1\ltitle = Exam\lpriority = HIGH\ldue = null\lstatus = PENDING\l}"];
+t2 [label="{read: Task|id = 2\llistId = 1\ltitle = Read\lpriority = LOW\ldue = null\lstatus = DONE\l}"];
+v [label="{view: ListView|id = 1\lname = Study\lremaining = 1\l}"];
+a->l [label="owns"];l->t1 [label="contains"];l->t2 [label="contains"];l->v [style=dashed,label="derived"];}

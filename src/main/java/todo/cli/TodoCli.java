@@ -1,6 +1,7 @@
 package todo.cli;
 import todo.model.*;
 import todo.service.*;
+import todo.error.ApplicationFailure;
 import java.time.*;
 import java.util.*;
 import java.io.*;
@@ -41,6 +42,7 @@ public class TodoCli {
                     default -> out.println("Invalid option.");
                 }
             } catch (RuleViolation e) { out.println("Error: "+e.getMessage()); }
+              catch (ApplicationFailure e) { out.println("Error: Data access failed."); }
               catch (DateTimeException | IllegalArgumentException e) { out.println("Error: Invalid input."); }
               catch (NoSuchElementException e) { return; }
         }

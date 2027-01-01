@@ -20,7 +20,7 @@ public class BehaviorTest {
         catch(RuleViolation e){check(name,e.getMessage().contains(message));}
     }
     public static void main(String[] args){
-        MutableClock clock=new MutableClock(); TodoService s=new TodoService(clock);
+        MutableClock clock=new MutableClock(); TodoService s=AppFactory.inMemory(clock);
         LocalDate today=clock.today, tomorrow=today.plusDays(1);
         reject("01 empty username",()->s.register(" ","abcdefgh"),"Username required");
         reject("01 missing password",()->s.register("a",null),"Username required");

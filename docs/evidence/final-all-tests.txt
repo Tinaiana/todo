@@ -1,0 +1,76 @@
+PASS 01 empty username
+PASS 01 missing password
+PASS 01 short password
+PASS 01 registered without login
+PASS 01 duplicate trimmed username
+PASS 01 hash not plaintext
+PASS 01 salted hashes
+PASS 01 verify hash
+PASS 02 wrong password
+PASS 02 missing user
+PASS 02 remains guest
+PASS 02 correct login
+PASS 03 logout
+PASS 03 guest create
+PASS 03 guest lists
+PASS 03 guest delete list
+PASS 03 guest add
+PASS 03 guest view
+PASS 03 guest edit
+PASS 03 guest status
+PASS 03 guest delete
+PASS 03 guest overdue
+PASS 05 no lists
+PASS 04 blank name
+PASS 04 oversized name
+PASS 04 valid names trimmed, IDs unique
+PASS 04 duplicate list
+PASS 05 empty count zero
+PASS 06 delete empty
+PASS 06 missing list
+PASS 08 empty list
+PASS 07 invalid list
+PASS 07 blank title
+PASS 07 oversized title
+PASS 07 invalid priority
+PASS 07 past date
+PASS 07 invalid add unchanged
+PASS 07 duplicate title and unique task id
+PASS 07 initial pending and optional deadline
+PASS 08 full task details
+PASS 05 remaining counts
+PASS 06 nonempty list
+PASS 09 atomic invalid edit
+PASS 09 unchanged after rejection
+PASS 09 valid edit
+PASS 09 remove deadline
+PASS 09 edit complete
+PASS 10 same status
+PASS 10 count after complete
+PASS 10 count after reopen
+PASS 11 cancellation
+PASS 11 delete pending
+PASS 06 even done task blocks deletion
+PASS 11 delete completed
+PASS 12 today is not overdue
+PASS 12 sort date then ID, exclude done/no date
+PASS 12 list names
+PASS 04 name uniqueness per owner
+PASS 05 isolate lists
+PASS 06 foreign list
+PASS 07 add to foreign list
+PASS 08 foreign tasks
+PASS 09 foreign edit
+PASS 10 foreign status
+PASS 11 foreign delete
+PASS 12 isolate overdue
+PASS Isolation preserved original
+TOTAL: 67 passed
+PASS Missing account is empty
+PASS Missing list is empty
+PASS Missing task is empty
+PASS Empty collections are empty
+PASS Real repository stores only hash
+PASS Storage failure differs from missing login
+PASS Missing mutation raises data access failure
+TOTAL: 7 passed

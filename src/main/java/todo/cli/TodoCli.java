@@ -1,6 +1,7 @@
 package todo.cli;
 import todo.model.*;
 import todo.service.*;
+import todo.error.ApplicationFailure;
 import java.time.*;
 import java.util.*;
 import java.io.*;

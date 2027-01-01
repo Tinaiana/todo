@@ -34,12 +34,12 @@ public class TodoService {
     }
     private TaskList ownedList(long id) {
         long user=requireUser(); TaskList l=lists.get(id);
-        if (l==null || l.ownerId()!=user) throw new RuleViolation("Item not found.");
+        if (l==null || l.ownerId()!=user) throw new RuleViolation("مورد یافت نشد (Item not found).");
         return l;
     }
     private Task ownedTask(long id) {
         requireUser(); Task t=tasks.get(id);
-        if (t==null) throw new RuleViolation("Item not found.");
+        if (t==null) throw new RuleViolation("مورد یافت نشد (Item not found).");
         ownedList(t.listId()); return t;
     }
     private String checked(String value, int limit, String label) {

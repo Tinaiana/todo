@@ -8,6 +8,7 @@ public class TodoCli {
     private final TodoService service;
     private final Scanner in;
     private final PrintStream out;
+    private final Console console = System.console();
     public TodoCli(TodoService service, Scanner in, PrintStream out) {
         this.service=service; this.in=in; this.out=out;
     }
@@ -17,8 +18,8 @@ public class TodoCli {
             out.println(service.loggedIn() ?
                 "3 Logout | 4 Create list | 5 Lists | 6 Delete list | 7 Add task | 8 Tasks | 9 Edit | 10 Status | 11 Delete task | 12 Overdue | 0 Exit":
                 "1 Register | 2 Login | 0 Exit");
-            if(!in.hasNextLine()) return;
-            String choice=in.nextLine().strip();
+            String choice;
+            try { choice=line().strip(); } catch (NoSuchElementException e) { return; }
             try {
                 if(choice.equals("0"))return;
                 if(!service.loggedIn() && choice.matches("([3-9]|1[012])")) throw new RuleViolation("Login required.");
@@ -44,9 +45,10 @@ public class TodoCli {
               catch (NoSuchElementException e) { return; }
         }
     }
-    private String read(String prompt) { out.print(prompt+": "); return in.nextLine(); }
+    private String read(String prompt) { out.print(prompt+": "); return line(); }
+    private String line() { if(console==null)return in.nextLine(); String s=console.readLine(); if(s==null)throw new NoSuchElementException(); return s; }
     private String password() {
-        Console c=System.console();
+        Console c=console;
         if(c!=null && in!=null) { char[] p=c.readPassword("Password: "); if(p==null)throw new NoSuchElementException(); String result=new String(p); Arrays.fill(p,'\0'); return result; }
         return read("Password");
     }
